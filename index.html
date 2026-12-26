@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You ❤</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    background: radial-gradient(circle at center, #4a0d24, #14030a 75%);
+    font-family: Georgia, "Times New Roman", serif; color: #ffd6e0; overflow: hidden;
+  }
+  #heart {
+    position: relative; width: min(88vw, 420px); aspect-ratio: 1;
+    background: none; border: 0; cursor: pointer; color: inherit; font: inherit;
+    -webkit-tap-highlight-color: transparent; animation: beat 1.3s ease-in-out infinite;
+  }
+  #heart:focus-visible { outline: 2px dashed #ff8fab; border-radius: 20px; }
+  .half {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2;
+    filter: drop-shadow(0 0 18px rgba(255, 40, 90, .6));
+    transition: transform 1.4s cubic-bezier(.6, 0, .2, 1), opacity 1.4s;
+  }
+  #message {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    text-align: center; opacity: 0; transform: scale(.3);
+    transition: opacity 1s .5s, transform 1.2s .5s cubic-bezier(.2, 1.5, .4, 1);
+    text-shadow: 0 0 20px #ff2e63;
+  }
+  #message span { font-size: clamp(28px, 9vw, 44px); font-style: italic; }
+  #message strong { font-size: clamp(38px, 13vw, 64px); color: #fff; }
+  #heart.open { animation: none; cursor: default; }
+  .open .left  { transform: translateX(-28%) rotate(-14deg); opacity: .3; }
+  .open .right { transform: translateX(28%)  rotate(14deg);  opacity: .3; }
+  .open #message { opacity: 1; transform: scale(1); }
+  #hint { font-size: 18px; letter-spacing: 1px; transition: opacity .5s; }
+  .float {
+    position: fixed; bottom: -40px; color: #ff4d79; pointer-events: none;
+    animation: rise linear forwards;
+  }
+  @keyframes beat { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.07); } }
+  @keyframes rise { to { transform: translateY(-115vh) rotate(360deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<button id="heart" type="button" aria-label="Dil kholne ke liye click karein">
+  <div id="message" aria-live="polite"></div>
+
+  <svg class="half left" viewBox="0 0 200 200" aria-hidden="true">
+    <path fill="#e8174a" d="M100 55 C85 20 20 20 20 75 C20 120 70 145 100 175 Z"/>
+  </svg>
+  <svg class="half right" viewBox="0 0 200 200" aria-hidden="true">
+    <path fill="#ff2e63" d="M100 55 C115 20 180 20 180 75 C180 120 130 145 100 175 Z"/>
+  </svg>
+</button>
+
+<p id="hint">Dil par click karein</p>
+
+<script>
+  const heart = document.getElementById('heart');
+  const message = document.getElementById('message');
+
+  function floatingHeart() {
+    const h = document.createElement('div');
+    h.className = 'float';
+    h.textContent = '❤';
+    h.style.left = Math.random() * 95 + 'vw';
+    h.style.fontSize = 14 + Math.random() * 26 + 'px';
+    h.style.animationDuration = 4 + Math.random() * 4 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+  }
+
+  heart.addEventListener('click', () => {
+    if (heart.classList.contains('open')) return;
+    message.innerHTML = '<span>I Love You</span><strong>Rawaha</strong>';
+    heart.classList.add('open');
+    heart.setAttribute('aria-label', 'I Love You Rawaha');
+    document.getElementById('hint').style.opacity = 0;
+    setInterval(floatingHeart, 300);
+  });
+</script>
+</body>
+</html>
